@@ -1,0 +1,701 @@
+/* ============================================================================
+ * AlgoNotes · Editorial Lab
+ * 暖白纸面、石墨文字与克制靛蓝。只覆盖视觉，不改变笔记内容与数据结构。
+ * ========================================================================= */
+
+:root {
+  --vp-c-brand-1: #505aa8;
+  --vp-c-brand-2: #626cb4;
+  --vp-c-brand-3: #414a91;
+  --vp-c-brand-soft: rgba(80, 90, 168, 0.09);
+
+  --vp-c-bg: #fbfbf9;
+  --vp-c-bg-alt: #f7f7f4;
+  --vp-c-bg-soft: #f3f3ef;
+  --vp-c-bg-mute: #ecece7;
+  --vp-c-divider: #e5e5df;
+  --vp-c-border: #d9d9d2;
+  --vp-c-gutter: #f3f3ef;
+
+  --vp-c-text-1: #242522;
+  --vp-c-text-2: #62645e;
+  --vp-c-text-3: #92948c;
+  --vp-c-default-1: #62645e;
+  --vp-c-default-2: #797b74;
+  --vp-c-default-3: #92948c;
+  --vp-c-default-soft: #efefeb;
+
+  --vp-c-tip-1: #477761;
+  --vp-c-tip-2: #3d6955;
+  --vp-c-tip-3: #315744;
+  --vp-c-tip-soft: #edf4ef;
+  --vp-c-note-1: #505aa8;
+  --vp-c-note-2: #626cb4;
+  --vp-c-note-3: #414a91;
+  --vp-c-note-soft: #eff0f7;
+  --vp-c-info-1: #567489;
+  --vp-c-info-soft: #edf2f4;
+  --vp-c-warning-1: #98723c;
+  --vp-c-warning-2: #856333;
+  --vp-c-warning-3: #6e5129;
+  --vp-c-warning-soft: #f7f1e7;
+  --vp-c-danger-1: #a45353;
+  --vp-c-danger-2: #914747;
+  --vp-c-danger-3: #773a3a;
+  --vp-c-danger-soft: #f8eeee;
+  --vp-c-important-1: #776294;
+  --vp-c-important-soft: #f2eef5;
+  --vp-c-caution-1: #a45353;
+  --vp-c-caution-soft: #f8eeee;
+
+  --vp-font-family-base: "Inter", -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --editorial-font: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC",
+    "Songti SC", "SimSun", serif;
+
+  --vp-shadow-1: 0 1px 2px rgba(31, 32, 29, 0.03);
+  --vp-shadow-2: 0 8px 24px rgba(31, 32, 29, 0.05);
+  --vp-shadow-3: 0 16px 40px rgba(31, 32, 29, 0.07);
+  --vp-shadow-4: 0 24px 64px rgba(31, 32, 29, 0.1);
+
+  --editorial-radius-sm: 7px;
+  --editorial-radius: 12px;
+  --editorial-radius-lg: 18px;
+  /* 与 Shiki 的浅色高亮配套，避免浅色模式黑字叠黑底。 */
+  --vp-code-block-bg: #f6f8fa;
+  --vp-code-color: #505aa8;
+  --vp-code-bg: #efeff5;
+  --vp-code-line-number-color: #696d7a;
+  --vp-layout-max-width: 1440px;
+  --vp-sidebar-width: 280px;
+}
+
+.dark {
+  --vp-c-brand-1: #a7afe2;
+  --vp-c-brand-2: #bbc1ea;
+  --vp-c-brand-3: #9099d2;
+  --vp-c-brand-soft: rgba(167, 175, 226, 0.11);
+  --vp-c-bg: #151614;
+  --vp-c-bg-alt: #181916;
+  --vp-c-bg-soft: #1d1e1b;
+  --vp-c-bg-mute: #272824;
+  --vp-c-divider: #2d2e29;
+  --vp-c-border: #3b3c36;
+  --vp-c-gutter: #1d1e1b;
+  --vp-c-text-1: #e8e8e2;
+  --vp-c-text-2: #adafa5;
+  --vp-c-text-3: #777970;
+  --vp-c-default-1: #adafa5;
+  --vp-c-default-2: #92948a;
+  --vp-c-default-3: #777970;
+  --vp-c-default-soft: #242521;
+  --vp-c-tip-1: #8ab69d;
+  --vp-c-tip-2: #9ac4aa;
+  --vp-c-tip-3: #a8d0b6;
+  --vp-c-tip-soft: #1c2921;
+  --vp-c-note-1: #a7afe2;
+  --vp-c-note-2: #bbc1ea;
+  --vp-c-note-3: #9099d2;
+  --vp-c-note-soft: #232533;
+  --vp-c-warning-1: #c7a36f;
+  --vp-c-warning-2: #d4b582;
+  --vp-c-warning-3: #dec493;
+  --vp-c-warning-soft: #2c261c;
+  --vp-c-danger-1: #ce8c8c;
+  --vp-c-danger-2: #daa0a0;
+  --vp-c-danger-3: #e4b3b3;
+  --vp-c-danger-soft: #302020;
+  --vp-c-important-1: #b5a0cc;
+  --vp-c-important-soft: #29222f;
+  --vp-c-caution-1: #ce8c8c;
+  --vp-c-caution-soft: #302020;
+  --vp-code-block-bg: #101114;
+  --vp-code-color: #b2bae8;
+  --vp-code-bg: #252733;
+  --vp-code-line-number-color: #9296a3;
+  --vp-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --vp-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --vp-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.24);
+  --vp-shadow-4: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+/* 基础排版 */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 1;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(80, 90, 168, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 顶部导航 */
+.VPNavBar {
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: rgba(251, 251, 249, 0.88);
+  backdrop-filter: saturate(150%) blur(18px);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+}
+
+.dark .VPNavBar {
+  background: rgba(21, 22, 20, 0.88);
+}
+
+.VPNavBar .title {
+  font-family: var(--editorial-font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.VPNavBar .logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .button {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 160ms ease;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active,
+.VPNavBarMenuGroup .button:hover {
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBarMenuLink.active {
+  text-decoration-color: var(--vp-c-brand-1);
+  text-underline-offset: 6px;
+}
+
+.VPNavBarAppearance .VPSwitchAppearance {
+  border-radius: 8px;
+}
+
+.VPNavBarSocialLinks .social-link {
+  color: var(--vp-c-text-3);
+}
+
+.VPNavBarSocialLinks .social-link:hover {
+  color: var(--vp-c-text-1);
+}
+
+/* 搜索 */
+.DocSearch-Button {
+  height: 36px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--vp-c-border);
+  background: var(--vp-c-bg);
+  box-shadow: none;
+}
+
+.DocSearch-Button .DocSearch-Button-Placeholder {
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+.VPLocalSearchBox .shell {
+  overflow: hidden;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--editorial-radius-lg);
+  box-shadow: var(--vp-shadow-4);
+}
+
+.VPLocalSearchBox .search-bar {
+  border-radius: var(--editorial-radius);
+}
+
+.VPLocalSearchBox .result {
+  border-radius: var(--editorial-radius-sm);
+}
+
+/* 侧边栏与本页大纲 */
+.VPSidebar {
+  border-right: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.VPSidebarItem .text {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  transition: color 160ms ease;
+}
+
+.VPSidebarItem .text:hover {
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  color: var(--vp-c-text-1);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.VPSidebarItem.is-active > .item > .link > .text,
+.VPSidebarItem.is-active > .item .text {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.VPSidebarItem .caret {
+  color: var(--vp-c-text-3);
+}
+
+.VPLocalNav {
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: rgba(251, 251, 249, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.dark .VPLocalNav {
+  background: rgba(21, 22, 20, 0.92);
+}
+
+.VPDocAside .content {
+  border-left: 1px solid var(--vp-c-divider);
+}
+
+.VPDocAsideOutline .outline-title {
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.VPDocAsideOutline .outline-link {
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.VPDocAsideOutline .outline-link:hover {
+  color: var(--vp-c-text-1);
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+}
+
+.VPDocAsideOutline .outline-marker {
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+}
+
+/* 正文 */
+.vp-doc {
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+}
+
+.vp-doc h1 {
+  margin-bottom: 1.5rem;
+  font-family: var(--editorial-font);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.vp-doc h2 {
+  margin-top: 3rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 1.42rem;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+}
+
+.vp-doc h3 {
+  margin-top: 2.2rem;
+  font-size: 1.13rem;
+  line-height: 1.55;
+}
+
+.vp-doc h4 {
+  margin-top: 1.8rem;
+  font-size: 1rem;
+}
+
+.vp-doc p,
+.vp-doc li {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc strong {
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+}
+
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.vp-doc a:hover {
+  color: var(--vp-c-brand-3);
+  text-decoration: underline;
+}
+
+.vp-doc hr {
+  margin: 3rem 0;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .header-anchor {
+  color: var(--vp-c-text-3);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.vp-doc h1:hover .header-anchor,
+.vp-doc h2:hover .header-anchor,
+.vp-doc h3:hover .header-anchor {
+  opacity: 1;
+}
+
+/* 代码与公式 */
+.vp-doc div[class*="language-"] {
+  overflow: hidden;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--editorial-radius);
+  box-shadow: var(--vp-shadow-1);
+}
+
+.vp-doc div[class*="language-"] .lang {
+  color: var(--vp-c-text-2);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vp-doc div[class*="language-"] .copy {
+  border-radius: 6px;
+}
+
+.vp-doc :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border: 0;
+  border-radius: 5px;
+  background: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+.vp-doc :not(pre) > code::before,
+.vp-doc :not(pre) > code::after {
+  content: none;
+}
+
+.vp-doc .math-block {
+  overflow-x: auto;
+}
+
+/* 表格、图片、引用与提示块 */
+.vp-doc table {
+  display: block;
+  width: 100%;
+  margin: 1.6rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc th {
+  border-bottom-color: var(--vp-c-border);
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  border-top: 0;
+  background: transparent;
+  transition: background 160ms ease;
+}
+
+.vp-doc tbody tr:hover {
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc p > img {
+  display: block;
+  max-width: 100%;
+  margin: 1.8rem auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.vp-doc blockquote {
+  margin: 1.8rem 0;
+  padding: 0.2rem 0 0.2rem 1.4rem;
+  border-left: 2px solid var(--vp-c-brand-2);
+  border-radius: 0;
+  background: transparent;
+}
+
+.vp-doc blockquote > p {
+  color: var(--vp-c-text-2);
+  font-family: var(--editorial-font);
+}
+
+.custom-block {
+  padding: 16px 20px;
+  border: 0;
+  border-left: 2px solid var(--vp-c-text-3);
+  border-radius: 0 var(--editorial-radius) var(--editorial-radius) 0;
+}
+
+.custom-block-title {
+  font-weight: 650;
+}
+
+.custom-block.tip {
+  border-left-color: var(--vp-c-tip-1);
+  background: var(--vp-c-tip-soft);
+}
+
+.custom-block.tip .custom-block-title {
+  color: var(--vp-c-tip-1);
+}
+
+.custom-block.info,
+.custom-block.note {
+  border-left-color: var(--vp-c-brand-1);
+  background: var(--vp-c-note-soft);
+}
+
+.custom-block.info .custom-block-title,
+.custom-block.note .custom-block-title {
+  color: var(--vp-c-brand-1);
+}
+
+.custom-block.warning {
+  border-left-color: var(--vp-c-warning-1);
+  background: var(--vp-c-warning-soft);
+}
+
+.custom-block.warning .custom-block-title {
+  color: var(--vp-c-warning-1);
+}
+
+.custom-block.danger,
+.custom-block.caution {
+  border-left-color: var(--vp-c-danger-1);
+  background: var(--vp-c-danger-soft);
+}
+
+.custom-block.danger .custom-block-title,
+.custom-block.caution .custom-block-title {
+  color: var(--vp-c-danger-1);
+}
+
+.custom-block.important {
+  border-left-color: var(--vp-c-important-1);
+  background: var(--vp-c-important-soft);
+}
+
+.custom-block.important .custom-block-title {
+  color: var(--vp-c-important-1);
+}
+
+/* 笔记内高亮 */
+mark.hl-key,
+mark.hl-trick,
+mark.hl-spec {
+  margin: 0 0.05em;
+  padding: 0.08em 0.28em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 600;
+}
+
+mark.hl-key {
+  background: #f4ecd2;
+  color: #6c5725;
+}
+
+.dark mark.hl-key {
+  background: #39321f;
+  color: #dfc47c;
+}
+
+mark.hl-trick {
+  background: #eee8f3;
+  color: #6b517e;
+}
+
+.dark mark.hl-trick {
+  background: #302637;
+  color: #c4a8d4;
+}
+
+mark.hl-spec {
+  background: #e5efe8;
+  color: #3e694e;
+}
+
+.dark mark.hl-spec {
+  background: #203026;
+  color: #94bea2;
+}
+
+/* 按钮、翻页与页脚 */
+.VPButton {
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.VPButton.brand {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-1);
+  box-shadow: none;
+}
+
+.VPButton.brand:hover {
+  border-color: var(--vp-c-brand-3);
+  background: var(--vp-c-brand-3);
+}
+
+.VPButton.alt {
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+
+.VPButton.alt:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.VPDocFooter .pager-link {
+  padding: 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--editorial-radius);
+  background: transparent;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--vp-c-brand-2);
+  background: var(--vp-c-bg-soft);
+}
+
+.VPDocFooter .pager-link .desc,
+.VPDocFooter .last-updated .text {
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+.VPDocFooter .pager-link .title {
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+}
+
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+/* 阅读版心 */
+.VPDoc.has-aside .content-container {
+  max-width: 840px !important;
+}
+
+@media (min-width: 960px) {
+  .VPDoc:not(.has-sidebar) .container {
+    max-width: 1180px !important;
+  }
+
+  .VPDoc:not(.has-sidebar) .content {
+    max-width: 1060px !important;
+  }
+}
+
+/* 滚动条与动效 */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--vp-c-border);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vp-c-text-3);
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
