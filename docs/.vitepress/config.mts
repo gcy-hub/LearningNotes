@@ -3,7 +3,10 @@ import { buildSidebar, collectNotes } from './lib/notes.mjs'
 
 // 板块结构：侧边栏的标题与概览页文字。笔记条目由 frontmatter 自动生成，这里不用手动登记。
 const sections = [
-  { dir: 'domains/vision', title: '🖼️ 图像与视觉 (CV & Image)', overview: '领域概览' },
+  {
+    dir: 'domains/vision', title: '🖼️ 图像与视觉 (CV & Image)', overview: '领域概览',
+    subgroups: { 'none-vae-diffusion': 'None-VAE-Diffusion' }
+  },
   { dir: 'domains/video', title: '🎬 视频模型 (Video Intelligence)', overview: '领域概览' },
   { dir: 'domains/llm', title: '💬 语言与推理 (LLM & Reasoning)', overview: '领域概览' },
   { dir: 'domains/rl-aigc', title: '🎲 AIGC RL', overview: '领域概览' },
