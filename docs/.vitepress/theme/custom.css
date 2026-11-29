@@ -473,6 +473,11 @@ body {
   box-shadow: none;
 }
 
+.vp-doc p.note-caption {
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+}
+
 .vp-doc blockquote {
   margin: 1.8rem 0;
   padding: 0.2rem 0 0.2rem 1.4rem;

@@ -5,6 +5,7 @@
 ## 专题
 
 - [None-VAE-Diffusion](./none-vae-diffusion/)
+- [LoopDiT](./loopdit/)
 
 ## 核心篇目
 

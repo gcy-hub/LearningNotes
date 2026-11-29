@@ -5,7 +5,7 @@ import { buildSidebar, collectNotes } from './lib/notes.mjs'
 const sections = [
   {
     dir: 'domains/vision', title: '🖼️ 图像与视觉 (CV & Image)', overview: '领域概览',
-    subgroups: { 'none-vae-diffusion': 'None-VAE-Diffusion' }
+    subgroups: { 'none-vae-diffusion': 'None-VAE-Diffusion', loopdit: 'LoopDiT' }
   },
   { dir: 'domains/video', title: '🎬 视频模型 (Video Intelligence)', overview: '领域概览' },
   { dir: 'domains/llm', title: '💬 语言与推理 (LLM & Reasoning)', overview: '领域概览' },
