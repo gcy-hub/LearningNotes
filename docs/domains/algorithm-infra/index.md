@@ -4,6 +4,8 @@
 
 ## 专题笔记
 
+- [EfficientDiT](./efficientdit/)
+
 <NoteList folder="domains/algorithm-infra" />
 
 ---

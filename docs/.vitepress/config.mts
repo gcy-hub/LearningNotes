@@ -11,7 +11,10 @@ const sections = [
   { dir: 'domains/llm', title: '💬 语言与推理 (LLM & Reasoning)', overview: '领域概览' },
   { dir: 'domains/rl-aigc', title: '🎲 AIGC RL', overview: '领域概览' },
   { dir: 'domains/rsi', title: '🔄 RSI（递归自我改进）', overview: '领域概览' },
-  { dir: 'domains/algorithm-infra', title: '⚡ 算法与底层 (Algorithm & Infra)', overview: '领域概览' },
+  {
+    dir: 'domains/algorithm-infra', title: '⚡ 算法与底层 (Algorithm & Infra)', overview: '领域概览',
+    subgroups: { efficientdit: 'EfficientDiT' }
+  },
   { dir: 'foundations', title: '📐 通用理论基石', overview: '基石模块概览' },
   { dir: 'infra', title: '⚡ 算力与系统工程', overview: '工程基建概览' },
   { dir: 'projects', title: '🚀 个人复现与落地项目', overview: '项目概览与看板' },
