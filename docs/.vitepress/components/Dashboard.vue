@@ -85,11 +85,11 @@ onMounted(() => {
       <section class="profile-header-card">
         <div class="profile-main">
           <div class="avatar-box">
-            <img :src="withBase('/avatar.jpeg')" alt="Changyi Gan (甘昌溢)" class="avatar-img" />
+            <img :src="withBase('/avatar.jpeg')" alt="Changyi Gan" class="avatar-img" />
           </div>
           <div class="profile-info">
             <div class="profile-name-row">
-              <h1 class="user-name">Changyi Gan (甘昌溢)</h1>
+              <h1 class="user-name">Changyi Gan</h1>
               <span class="status-tag"><span class="status-dot"></span>在研 · 在读硕士研究生</span>
             </div>
             <p class="profile-bio">

@@ -33,7 +33,7 @@
 # YYYY 年第 WW 周研习周报：[提炼本周最有代表性的研究主题]
 
 > **周期**：YYYY-MM-DD ~ YYYY-MM-DD  
-> **整理人**：Changyi Gan (甘昌溢) & AI Agent  
+> **整理人**：Changyi Gan & AI Agent  
 > **涵盖笔记**：N 篇 · **核心标签**：`标签1` `标签2` `...`
 
 ---

@@ -25,7 +25,7 @@ const sections = [
 
 export default defineConfig({
   title: 'AlgoNotes',
-  description: 'Changyi Gan (甘昌溢) 的全模态算法研究与工程知识库',
+  description: 'Changyi Gan 的全模态算法研究与工程知识库',
   lang: 'zh-CN',
   base: process.env.BASE_PATH || '/',
 
