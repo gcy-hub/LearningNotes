@@ -3,14 +3,14 @@ import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { data as notes } from '../data/notes.data.ts'
 
-// 列出某个目录下的笔记（只含直接子文件；子专题由各自的索引页列出）。
+// 列出本目录笔记和同时收录于本专题的笔记。
 // groups 非空时按笔记的 group 字段分组，并按 groups 的顺序显示。
 const props = defineProps({
   folder: { type: String, required: true },
   groups: { type: Array, default: () => [] }
 })
 
-const items = computed(() => notes.filter(n => n.dir === props.folder))
+const items = computed(() => notes.filter(n => n.dir === props.folder || n.alsoIn?.includes(props.folder)))
 
 const sections = computed(() => {
   if (!props.groups.length) return [{ name: '', items: items.value }]

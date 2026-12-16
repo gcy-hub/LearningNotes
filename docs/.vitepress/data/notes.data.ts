@@ -11,6 +11,7 @@ export interface NoteEntry {
   statusLabel: string
   summary: string
   models: string[]
+  alsoIn: string[]
   group: string
   date: string
   domain: string

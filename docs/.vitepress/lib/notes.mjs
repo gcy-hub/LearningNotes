@@ -152,6 +152,7 @@ export function collectNotes() {
       statusLabel: STATUS_LABEL[data.status] ?? '',
       summary: plainText(data.summary),
       models: Array.isArray(data.models) ? data.models : [],
+      alsoIn: data.alsoIn ?? [],
       group: data.group ?? '',
       date: dates.get(`docs/${rel}`) ?? statDate(file),
       ...domainOf(dir),
@@ -169,12 +170,13 @@ export function buildSidebar(sections, notes) {
   const toItem = n => ({ text: n.title, link: n.url })
   const sidebar = {}
   for (const sec of sections) {
-    const direct = notes.filter(n => n.dir === sec.dir).sort(byDate)
+    const direct = notes.filter(n => n.dir === sec.dir || n.alsoIn?.includes(sec.dir)).sort(byDate)
     const groups = [
       { text: sec.title, items: [{ text: sec.overview, link: `/${sec.dir}/` }, ...direct.map(toItem)] },
     ]
     for (const [sub, text] of Object.entries(sec.subgroups ?? {})) {
-      const subNotes = notes.filter(n => n.dir === `${sec.dir}/${sub}`).sort(byDate)
+      const folder = `${sec.dir}/${sub}`
+      const subNotes = notes.filter(n => n.dir === folder || n.alsoIn?.includes(folder)).sort(byDate)
       groups.push({
         text,
         items: [{ text: '专题概览', link: `/${sec.dir}/${sub}/` }, ...subNotes.map(toItem)],
