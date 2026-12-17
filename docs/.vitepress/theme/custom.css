@@ -473,7 +473,7 @@ body {
   box-shadow: none;
 }
 
-.vp-doc p.note-caption {
+.vp-doc .note-caption {
   color: var(--vp-c-text-2);
   font-size: 0.875rem;
 }

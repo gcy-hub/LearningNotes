@@ -6,6 +6,7 @@
 
 - [None-VAE-Diffusion](./none-vae-diffusion/)
 - [LoopDiT](./loopdit/)
+- [Image Matting](./image-matting/)
 
 ## 核心篇目
 
